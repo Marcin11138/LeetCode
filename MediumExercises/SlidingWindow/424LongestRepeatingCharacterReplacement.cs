@@ -29,7 +29,6 @@ class LongestRepeatingCharacterReplacement
 
 //     while (r < s.Length)
 //     {
-
 //         int mostFrequent = hashtable.Values.Max();
 
 //         if (hashtableLength - mostFrequent <= k)
@@ -38,8 +37,6 @@ class LongestRepeatingCharacterReplacement
 //             if (hashtableLength > maxLength)
 //             {
 //                 maxLength = hashtableLength;
-
-
 //             }
 
 //             if (!hashtable.TryAdd(s[r], 1))
@@ -47,9 +44,7 @@ class LongestRepeatingCharacterReplacement
 //                 hashtable[s[r]]++;
 //             }
 //             hashtableLength++;
-
 //             r++;
-
 //         }
 //         else
 //         {
@@ -57,23 +52,12 @@ class LongestRepeatingCharacterReplacement
 //             hashtableLength--;
 //             l++;
 //         }
-
-
-
-
-
-//     }
-
-
-
+//    }
 //     if (hashtableLength - hashtable.Values.Max() <= k)
 //     {
-
 //         if (hashtableLength > maxLength)
 //         {
 //             maxLength = hashtableLength;
-
-
 //         }
 //     }
 
