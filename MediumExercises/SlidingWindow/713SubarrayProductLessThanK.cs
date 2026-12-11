@@ -1,8 +1,10 @@
+using System.Security.AccessControl;
+
 class SubarrayProductLessThanK
 {
     static void Main(string[] args)
     {
-        int[] nums = [10, 5, 2, 6];
+        int[] nums = new int[] { 10, 5, 2, 6 };
         int k = 100;
 
         System.Console.WriteLine(MyFunction(nums, k));
@@ -10,7 +12,44 @@ class SubarrayProductLessThanK
 
     static int MyFunction(int[] nums, int k)
     {
-        //prefix solution
+        int[] prefixSum = new int[nums.Length + 1];
+        int count = 0;
+        prefixSum[0] = 1;
+
+        for (int i = 1; i < nums.Length + 1; i++)
+        {
+            
+            prefixSum[i] = prefixSum[i -1] * nums[i ];
+            
+        }
+        int left = 0;
+        int right = 1;
+        int product = nums[0];
+
+        while (left < nums.Length)
+        {
+            if (product < k)
+            {
+                count++;
+                if (right < nums.Length - 1)
+                {
+                    right++;
+
+                }
+                else
+                {
+                    left++;
+                }
+            }
+            else
+            {
+                left++;
+            }
+            System.Console.WriteLine(prefixSum[left]);
+            product = prefixSum[right] / prefixSum[left];
+
+        }
+        return count;
     }
 }
 
