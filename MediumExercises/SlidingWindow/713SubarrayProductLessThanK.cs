@@ -4,52 +4,35 @@ class SubarrayProductLessThanK
 {
     static void Main(string[] args)
     {
-        int[] nums = new int[] { 10, 5, 2, 6 };
-        int k = 100;
+        int[] nums = [686, 28, 455, 675, 605, 29, 942, 48, 502, 889, 854, 206, 231, 796, 272, 565, 887, 969, 558, 13, 22, 455, 145, 804, 15];
+        int k = 515854;
 
         System.Console.WriteLine(MyFunction(nums, k));
     }
 
     static int MyFunction(int[] nums, int k)
     {
-        int[] prefixSum = new int[nums.Length + 1];
         int count = 0;
-        prefixSum[0] = 1;
-
-        for (int i = 1; i < nums.Length + 1; i++)
-        {
-            
-            prefixSum[i] = prefixSum[i -1] * nums[i ];
-            
-        }
+        int product = 1;
         int left = 0;
-        int right = 1;
-        int product = nums[0];
 
-        while (left < nums.Length)
+
+        for (int right = 0; right < nums.Length; right++)
         {
-            if (product < k)
-            {
-                count++;
-                if (right < nums.Length - 1)
-                {
-                    right++;
+            product = product * nums[right];
 
-                }
-                else
-                {
-                    left++;
-                }
-            }
-            else
+            while(left <= right && product >= k)
             {
+                product = product / nums[left];
                 left++;
             }
-            System.Console.WriteLine(prefixSum[left]);
-            product = prefixSum[right] / prefixSum[left];
+           
 
+            count = count + (right - left + 1);
         }
+
         return count;
+
     }
 }
 
