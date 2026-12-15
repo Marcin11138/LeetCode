@@ -1,5 +1,5 @@
 using System.Security.AccessControl;
-
+//TODO: upg
 class SubarrayProductLessThanK
 {
     static void Main(string[] args)
@@ -16,7 +16,6 @@ class SubarrayProductLessThanK
         int product = 1;
         int left = 0;
 
-
         for (int right = 0; right < nums.Length; right++)
         {
             product = product * nums[right];
@@ -26,9 +25,10 @@ class SubarrayProductLessThanK
                 product = product / nums[left];
                 left++;
             }
-           
 
             count = count + (right - left + 1);
+            
+            
         }
 
         return count;
@@ -38,7 +38,7 @@ class SubarrayProductLessThanK
 
 //#1 Solution
 //485ms, 54.66MB 5.69%, 91.06%
-//Two pointers solution, we check first number, with all numbers after first number. 
+//Brute force solution, we check first number, with all numbers after first number. 
 //Works, it just dosnt work good with huge amount of  data.
 
 // static int MyFunction(int[] nums, int k)
@@ -72,4 +72,31 @@ class SubarrayProductLessThanK
 //         }
 
 //         return count;
+//     }
+
+//2# Attempt
+//4ms, 55.4MB 55.83%, 38.33%
+//  static int MyFunction(int[] nums, int k)
+//     {
+//         int count = 0;
+//         int product = 1;
+//         int left = 0;
+
+//         for (int right = 0; right < nums.Length; right++)
+//         {
+//             product = product * nums[right];
+
+//             while(left <= right && product >= k)
+//             {
+//                 product = product / nums[left];
+//                 left++;
+//             }
+
+//             count = count + (right - left + 1);
+            
+            
+//         }
+
+//         return count;
+
 //     }
