@@ -1,3 +1,5 @@
+using System.IO.Pipelines;
+
 public class ListNode
 {
     public int val;
@@ -27,24 +29,41 @@ class RemoveNthNodeFromEndOfList
 
     static ListNode MyFunction(ListNode head, int n)
     {
-        if(head.next == null)
+        
+        ListNode slowNode = head;
+        ListNode fastNode = head;
+        int length = 0;
+        while(fastNode != null)
         {
+            length++;
+            fastNode = fastNode.next;
+        }
+        if(length == 1 && n == 1)
+        {
+            return null;
+        }
+        int count = length - n + 1;
+        if(count == 1)
+        {
+            head = head.next;
             return head;
         }
-        
-        
-        ListNode result = MyFunction(head.next, n);
-        
-        if(head.val == result.val - n)
+        while(slowNode != null)
         {
-           System.Console.WriteLine("a");
-            head.next = result;
-            
+            count--;
+            if(count == 1)
+            {
+                slowNode.next = slowNode.next.next;
+            }
+            slowNode = slowNode.next;
+
         }
 
 
-        return result;
+         
+        
+      
 
-
+        return head;
     }
 }
