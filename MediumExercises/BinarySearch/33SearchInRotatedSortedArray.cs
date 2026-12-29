@@ -18,6 +18,7 @@ class SearchInRotatedSortednumsay
 //1# Solution 
 //0ms, 41.86MB 100%, 33.53%
 //BinarySearch solution.
+
     //   static int MyFunction(int[] nums, int target)
     //     {
 //Check if there is only one element in array, if there is check if the element is target if not return -1.      
